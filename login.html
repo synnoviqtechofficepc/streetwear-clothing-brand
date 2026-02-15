@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Stackly Streetwear</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .brand-logo {
+            width: 160px;
+            height: auto;
+
+        }
+
+        .brand-text-large {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+<div class="auth-wrapper min-vh-100 d-flex align-items-center justify-content-center py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+
+                <div class="auth-card p-4 p-md-5 bg-white rounded shadow">
+
+                    <!-- BRAND SECTION -->
+                    <div class="text-center mb-4">
+                        
+                        <!-- Logo -->
+                        <img src="images/logo.png" alt="ASR Stackly Logo" class="brand-logo mb-3">
+
+                        <!-- Bigger Brand Name -->
+                        <h1 class="brand-text-large mb-3">ASR STACKLY</h1>
+
+                        <!-- Login Title -->
+                        <h3 class="fw-bold mb-2" id="loginTitle">User Login</h3>
+                        <p class="text-muted" id="loginSubtitle">Sign in to your account</p>
+                    </div>
+
+                    <!-- LOGIN FORM -->
+                    <form id="loginForm">
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label" for="remember">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#" class="text-decoration-none small">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 mb-3">
+                            Sign In
+                        </button>
+
+                        <!-- Switch Role Link -->
+                        <div class="text-center mb-3">
+                            <a href="#" id="switchRoleLink" class="small text-decoration-none"></a>
+                        </div>
+
+                        <!-- Signup Link -->
+                        <p class="text-center mb-0">
+                            Don't have an account?
+                            <a id="signupLink" href="register.html" class="text-decoration-none fw-bold">
+                                Create Now
+                            </a>
+                        </p>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    let role = params.get("role") || "user";
+
+    const title = document.getElementById("loginTitle");
+    const subtitle = document.getElementById("loginSubtitle");
+    const signupLink = document.getElementById("signupLink");
+    const switchRoleLink = document.getElementById("switchRoleLink");
+
+    if (role === "admin") {
+        title.innerText = "Admin Login";
+        subtitle.innerText = "Sign in to access Admin Dashboard";
+        signupLink.href = "register.html?role=admin";
+        switchRoleLink.innerText = "Login as User";
+        switchRoleLink.href = "login.html?role=user";
+    } else {
+        title.innerText = "User Login";
+        subtitle.innerText = "Sign in to your account";
+        signupLink.href = "register.html?role=user";
+        switchRoleLink.innerText = "Login as Admin";
+        switchRoleLink.href = "login.html?role=admin";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (email === "" || password === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("role", role);
+
+        if (role === "admin") {
+            window.location.href = "dashboard.html";
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+</script>
+
+</body>
+</html>
